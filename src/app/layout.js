@@ -128,7 +128,7 @@ export default function RootLayout({ children }) {
       <body className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} antialiased`}>
         <QueryProvider>
           <CustomCursor />
-          <ScrollToTop />
+          <ScrollToTop sectionId="book-a-call" />
           {children}
           {/* Global Floating WhatsApp Chat Widget */}
           <WhatsAppChatWidget

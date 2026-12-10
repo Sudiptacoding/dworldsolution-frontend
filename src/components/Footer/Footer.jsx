@@ -158,27 +158,23 @@ function Footer() {
           {/* Bottom Made-by Section */}
           <div className="flex flex-col items-center justify-between gap-6 pb-10 md:flex-row">
             <div className="text-[12.5px] text-[#A0A0A0] font-normal leading-[1.5em]">
-              © 2027 dworldsolution | all rights reserved by dworldsolution
+              © 2027{" "}
+              <a href="mailto:info@dworldsolution.com" className="transition-colors hover:text-white hover:underline">
+                info@dworldsolution.com
+              </a>{" "}
+              | all rights reserved by dworldsolution
             </div>
 
             {/* Social Media Links */}
             <div className="flex gap-[30px]">
-
-
-
-  {/* Email Us */}
-  <a
-    href="mailto:info@brickmarketing.com" // সরাসরি ইমেইল পাঠানোর জন্য এড্রেসটি সেট করা হয়েছে
-    className="w-[20px] text-white inline-block transition-opacity duration-300 hover:opacity-70"
-    aria-label="Email Us"
-  >
-    <FaEnvelope size={18} className="w-full h-auto" />
-  </a>
-
-
-
-
-              
+              {/* Email Us */}
+              <a
+                href="mailto:info@brickmarketing.com" // সরাসরি ইমেইল পাঠানোর জন্য এড্রেসটি সেট করা হয়েছে
+                className="w-[20px] text-white inline-block transition-opacity duration-300 hover:opacity-70"
+                aria-label="Email Us"
+              >
+                <FaEnvelope size={18} className="w-full h-auto" />
+              </a>
 
               <a
                 href="https://www.linkedin.com/company/d-world-solution/"

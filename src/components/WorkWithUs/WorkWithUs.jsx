@@ -310,7 +310,7 @@ export default function WorkWithUs() {
                 <fieldset>
                   <legend className="mb-3 text-sm text-gray-300">Select Service</legend>
                   <div className="flex flex-wrap gap-6 md:gap-3">
-                    {["Branding", "Mobile App", "Website", "Web App"].map((s) => (
+                    {["Video Editing", "Ai Video Editing", "Ai Video Generation", "Ai Content Creation"].map((s) => (
                       <div key={s}>
                         <input type="radio" id={s} name="w_service" value={s} className="hidden peer" />
                         <label
