@@ -169,7 +169,7 @@ function Footer() {
             <div className="flex gap-[30px]">
               {/* Email Us */}
               <a
-                href="mailto:info@brickmarketing.com" // সরাসরি ইমেইল পাঠানোর জন্য এড্রেসটি সেট করা হয়েছে
+                href="mailto:info@dworldsolution.com"
                 className="w-[20px] text-white inline-block transition-opacity duration-300 hover:opacity-70"
                 aria-label="Email Us"
               >

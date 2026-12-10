@@ -259,7 +259,8 @@ function YouLeadsTimeline() {
               style={{ x: tag3X, y: tag3Y, rotate: 0 }}
             />
             <img
-              src="https://cdn.prod.website-files.com/6796419e2d5f03877896246e/67b5dd3525079b2a2e62ac95_card%201.avif"
+              // src="https://cdn.prod.website-files.com/6796419e2d5f03877896246e/67b5dd3525079b2a2e62ac95_card%201.avif"
+              src="/image/2027.png"
               alt="Tag 3"
               className="lg:w-[350px] w-full lg:mx-auto absolute  z-10 top-28 lg:left-8 lg:p-0 p-10 shadow-[0_9px_20px_-2px_#00000]"
             />
