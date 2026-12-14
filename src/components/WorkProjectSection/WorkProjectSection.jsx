@@ -681,6 +681,40 @@ function WorkProjectSection() {
   const scrollLeftRef = useRef(0);
   const hasDraggedRef = useRef(false);
 
+
+
+
+
+
+
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const checkCategoryScroll = () => {
+    const el = categoryScrollRef.current;
+    if (!el) return;
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    checkCategoryScroll();
+    window.addEventListener("resize", checkCategoryScroll, { passive: true });
+    return () => window.removeEventListener("resize", checkCategoryScroll);
+  }, [categories]);
+
+  const scrollCategoriesRight = () => {
+    if (categoryScrollRef.current) {
+      categoryScrollRef.current.scrollBy({ left: 180, behavior: "smooth" });
+    }
+  };
+
+
+
+
+
+
+
+
+
   // মাউস ক্লিক চাপলে
   const handleMouseDown = (e) => {
     isDownRef.current = true;
@@ -1009,7 +1043,7 @@ function WorkProjectSection() {
 className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 md:gap-4 relative z-30"
       >
         {/* Left (M): Category Tabs (ক্যাটাগরি বেশি হলেও স্ক্রল হয়ে রেসপন্সিভ থাকবে) */}
-        <div
+        {/* <div
           ref={categoryScrollRef}
           onMouseDown={handleMouseDown}
           onMouseLeave={handleMouseUpOrLeave}
@@ -1037,7 +1071,65 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
               {cat}
             </button>
           ))}
+        </div> */}
+
+
+        {/* Left (M): Category Tabs + Right Scroll Arrow */}
+        <div className="flex items-center gap-1.5 w-full md:flex-1 min-w-0">
+          <div
+            ref={categoryScrollRef}
+            onMouseDown={handleMouseDown}
+            onMouseLeave={handleMouseUpOrLeave}
+            onMouseUp={handleMouseUpOrLeave}
+            onMouseMove={handleMouseMove}
+            onWheel={handleWheel}
+            onScroll={checkCategoryScroll}
+            className="flex items-center gap-2 overflow-x-auto flex-1 min-w-0 py-1 pr-2 cursor-grab active:cursor-grabbing select-none"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {categories?.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  if (!hasDraggedRef.current) {
+                    handleCategoryChange(cat);
+                  }
+                }}
+                className={`px-4 py-2 tracking-wide text-sm font-sans transition-all duration-200 rounded-[10px] shrink-0 whitespace-nowrap select-none ${
+                  activeCategory === cat
+                    ? "bg-[#273fb7] text-white font-semibold shadow-md shadow-[#273fb7]/30"
+                    : "text-[#9eadb9] hover:bg-neutral-900 hover:text-white"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Right Arrow Button (PC ও Mobile উভয়েই দেখাবে) */}
+          {canScrollRight && (
+            <button
+              type="button"
+              onClick={scrollCategoriesRight}
+              aria-label="Scroll categories right"
+              className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-neutral-900/90 hover:bg-[#273fb7] border border-white/10 text-gray-300 hover:text-white transition-all duration-200 cursor-pointer shadow-md"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          )}
         </div>
+
+
 
         {/* Right (N): Premium Custom Dropdown */}
         {currentCategorySubcategories.length > 0 && (
