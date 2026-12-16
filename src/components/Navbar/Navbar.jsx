@@ -146,7 +146,7 @@ export default function Navbar() {
         <nav className="items-center justify-center flex-1 hidden space-x-6 text-sm md:flex">
           <NavLink href="#work" text="Our Work" />
           <NavLink href="#testimonial" text="Client Review" />
-          <NavLink href="#Process" text="Work Process" />
+          <NavLink href="#Process" text="Work Process test" />
           {/* <NavLink href="#case-study" text="Case Study" /> */}
         </nav>
 
