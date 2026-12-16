@@ -159,8 +159,8 @@ function Footer() {
           <div className="flex flex-col items-center justify-between gap-6 pb-10 md:flex-row">
             <div className="text-[12.5px] text-[#A0A0A0] font-normal leading-[1.5em]">
               © 2027{" "}
-              <a href="mailto:info@dworldsolution.com" className="transition-colors hover:text-white hover:underline">
-                info@dworldsolution.com
+              <a href="https://dworldsolution.com" className="text-[#A0A0A0] hover:text-white transition-colors duration-300">
+                dworldsolution.com
               </a>{" "}
               | all rights reserved by dworldsolution
             </div>
