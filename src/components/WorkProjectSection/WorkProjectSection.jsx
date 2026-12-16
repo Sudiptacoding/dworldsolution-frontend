@@ -687,11 +687,13 @@ function WorkProjectSection() {
 
 
 
+const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
   const checkCategoryScroll = () => {
     const el = categoryScrollRef.current;
     if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   };
 
@@ -701,12 +703,17 @@ function WorkProjectSection() {
     return () => window.removeEventListener("resize", checkCategoryScroll);
   }, [categories]);
 
+  const scrollCategoriesLeft = () => {
+    if (categoryScrollRef.current) {
+      categoryScrollRef.current.scrollBy({ left: -180, behavior: "smooth" });
+    }
+  };
+
   const scrollCategoriesRight = () => {
     if (categoryScrollRef.current) {
       categoryScrollRef.current.scrollBy({ left: 180, behavior: "smooth" });
     }
   };
-
 
 
 
@@ -1076,6 +1083,33 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
 
         {/* Left (M): Category Tabs + Right Scroll Arrow */}
         <div className="flex items-center gap-1.5 w-full md:flex-1 min-w-0">
+
+
+          {/* Left Arrow Button (বামে স্ক্রল বাকি থাকলেই দেখাবে) */}
+          {canScrollLeft && (
+            <button
+              type="button"
+              onClick={scrollCategoriesLeft}
+              aria-label="Scroll categories left"
+              className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-neutral-900/90 hover:bg-[#273fb7] border border-white/10 text-gray-300 hover:text-white transition-all duration-200 cursor-pointer shadow-md"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          )}
+
+          {/* আপনার আগের <div ref={categoryScrollRef} ...> এবং Right Arrow কোড এখানে অপরিবর্তিত থাকবে */}
+
+
+
           <div
             ref={categoryScrollRef}
             onMouseDown={handleMouseDown}
@@ -1243,10 +1277,10 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
             (displayedItems.length > 0 && displayedItems[0]?.type !== "video");
 
           return (
-            <div
+<div
               className={`grid max-w-[820px] mx-auto px-4 items-start ${
                 isThreeColumns
-                  ? "grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 md:gap-6"
+                  ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6"
                   : "grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6"
               }`}
             >
@@ -1254,13 +1288,14 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
                 const isShorts = item?.type === "short" || item?.category === "Shorts";
 
                 // আসল CSS aspectRatio (মোবাইল ও ল্যাপটপ সব জায়গায় নিখুঁত অনুপাত রাখবে)
-                let aspectRatio = "16 / 9"; // ভিডিও
+// মোবাইলে ফুল-উইডথে মানানসই হাইট (4/5), এবং বড় স্ক্রিনে আসল 9/16 অনুপাত
+                let aspectClass = "aspect-video"; // ভিডিও (16:9)
                 if (isShorts) {
-                  aspectRatio = "9 / 16"; // স্ট্যান্ডার্ড শর্টস
+                  aspectClass = "aspect-[4/5] sm:aspect-[9/16]";
                 } else if (item.type === "image") {
-                  aspectRatio = "1 / 1"; // স্কয়ার ছবি
+                  aspectClass = "aspect-square"; // স্কয়ার ছবি (1:1)
                 } else if (item.type === "pdf") {
-                  aspectRatio = "10 / 13"; // পিডিএফ
+                  aspectClass = "aspect-[10/13]"; // পিডিএফ
                 }
 
                 const handleCardClick = () => {
@@ -1274,10 +1309,9 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
                 };
 
                 return (
-                  <div
+<div
                     key={item.id || idx}
-                    className="relative w-full overflow-hidden rounded-xl cursor-pointer group bg-neutral-900 border border-neutral-800 transition-all duration-300"
-                    style={{ aspectRatio }}
+                    className={`relative w-full overflow-hidden rounded-xl cursor-pointer group bg-neutral-900 border border-neutral-800 transition-all duration-300 ${aspectClass}`}
                   >
                     {playingIndex === idx && (item.type === "video" || item.type === "short") ? (
                       <>
