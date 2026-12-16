@@ -12,7 +12,6 @@
 //   const [categories, setCategories] = useState([]);
 //   const [playingIndex, setPlayingIndex] = useState(null);
 
-
 //   // মাউস দিয়ে ড্র্যাগ করে স্ক্রল করার রেফারেন্স ও স্টেট
 //   const categoryScrollRef = useRef(null);
 //   const isDownRef = useRef(false);
@@ -51,9 +50,6 @@
 //       categoryScrollRef.current.scrollLeft += e.deltaY * 0.9;
 //     }
 //   };
-
-
-
 
 //   // ফিল্টার ও সাব-ক্যাটাগরি স্টেট
 //   const [selectedSubcategory, setSelectedSubcategory] = useState("");
@@ -312,14 +308,14 @@
 
 //       {/* --- ক্যাটাগরি এবং সাব-ক্যাটাগরি ড্রপডাউন (পাশাপাশি ও বর্ডারলেস) --- */}
 // {/* --- ক্যাটাগরি (মাউস ড্র্যাগ স্ক্রল) এবং সাব-ক্যাটাগরি ড্রপডাউন --- */}
-//       <motion.div 
+//       <motion.div
 //         initial={{ opacity: 0, y: 20 }}
 //         whileInView={{ opacity: 1, y: 0 }}
 //         transition={{ duration: 0.6 }}
 //         className="max-w-5xl mx-auto px-4 mb-8 flex flex-col md:flex-row items-center justify-between gap-4"
 //       >
 //         {/* Left: Category Tabs with Mouse Drag & Wheel Scroll (Scrollbar Hidden) */}
-//         <div 
+//         <div
 //           ref={categoryScrollRef}
 //           onMouseDown={handleMouseDown}
 //           onMouseLeave={handleMouseUpOrLeave}
@@ -655,9 +651,6 @@
 
 // export default WorkProjectSection;
 
-
-
-
 "use client";
 import React, { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -681,13 +674,7 @@ function WorkProjectSection() {
   const scrollLeftRef = useRef(0);
   const hasDraggedRef = useRef(false);
 
-
-
-
-
-
-
-const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
   const checkCategoryScroll = () => {
@@ -714,13 +701,6 @@ const [canScrollLeft, setCanScrollLeft] = useState(false);
       categoryScrollRef.current.scrollBy({ left: 180, behavior: "smooth" });
     }
   };
-
-
-
-
-
-
-
 
   // মাউস ক্লিক চাপলে
   const handleMouseDown = (e) => {
@@ -798,12 +778,7 @@ const [canScrollLeft, setCanScrollLeft] = useState(false);
 
   // থাম্বনেইল না দিলে অটোমেটিক ইউটিউব থাম্বনেইল ধরার সঠিক লজিক
   const getFallbackThumbnail = (url, customThumbnail) => {
-    if (
-      customThumbnail &&
-      customThumbnail.trim() !== "" &&
-      !customThumbnail.includes("youtube.com") &&
-      !customThumbnail.includes("youtu.be")
-    ) {
+    if (customThumbnail && customThumbnail.trim() !== "" && !customThumbnail.includes("youtube.com") && !customThumbnail.includes("youtu.be")) {
       return customThumbnail;
     }
 
@@ -884,8 +859,8 @@ const [canScrollLeft, setCanScrollLeft] = useState(false);
               apiData
                 .filter((item) => item.category === matchedCategory)
                 .map((item) => item.subcategory)
-                .filter((sub) => sub && typeof sub === "string" && sub.trim() !== "")
-            )
+                .filter((sub) => sub && typeof sub === "string" && sub.trim() !== ""),
+            ),
           );
           const foundSub = catSubs.find((s) => s.toLowerCase() === urlSubcategory.trim().toLowerCase());
           setSelectedSubcategory(foundSub || "");
@@ -986,8 +961,8 @@ const [canScrollLeft, setCanScrollLeft] = useState(false);
       items
         .filter((item) => item.category === activeCategory)
         .map((item) => item.subcategory)
-        .filter((sub) => sub && typeof sub === "string" && sub.trim() !== "")
-    )
+        .filter((sub) => sub && typeof sub === "string" && sub.trim() !== ""),
+    ),
   );
 
   // ফিল্টারিং লজিক
@@ -1002,9 +977,7 @@ const [canScrollLeft, setCanScrollLeft] = useState(false);
   const displayedItems = filteredItems.slice(0, visibleCount);
 
   // Shorts ক্যাটাগরি কি না তা চেক করা (সাইজ ও কলাম স্ট্যান্ডার্ড রাখার জন্য)
-  const isShortsView =
-    activeCategory?.toLowerCase() === "shorts" ||
-    (displayedItems.length > 0 && displayedItems.every((i) => i.type === "short"));
+  const isShortsView = activeCategory?.toLowerCase() === "shorts" || (displayedItems.length > 0 && displayedItems.every((i) => i.type === "short"));
 
   return (
     <div id="work" className="pt-0 text-white bg-black md:pt-0 scroll-mt-10 min-h-screen">
@@ -1042,12 +1015,12 @@ const [canScrollLeft, setCanScrollLeft] = useState(false);
       </div>
 
       {/* --- ক্যাটাগরি (M) এবং প্রিমিয়াম কাস্টম সাব-ক্যাটাগরি ড্রপডাউন (N) --- */}
-{/* --- ক্যাটাগরি (M) এবং প্রিমিয়াম কাস্টম ড্রপডাউন (N) --- */}
+      {/* --- ক্যাটাগরি (M) এবং প্রিমিয়াম কাস্টম ড্রপডাউন (N) --- */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 md:gap-4 relative z-30"
+        className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 md:gap-4 relative z-30"
       >
         {/* Left (M): Category Tabs (ক্যাটাগরি বেশি হলেও স্ক্রল হয়ে রেসপন্সিভ থাকবে) */}
         {/* <div
@@ -1080,11 +1053,8 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
           ))}
         </div> */}
 
-
         {/* Left (M): Category Tabs + Right Scroll Arrow */}
         <div className="flex items-center gap-1.5 w-full md:flex-1 min-w-0">
-
-
           {/* Left Arrow Button (বামে স্ক্রল বাকি থাকলেই দেখাবে) */}
           {canScrollLeft && (
             <button
@@ -1093,22 +1063,13 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
               aria-label="Scroll categories left"
               className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-neutral-900/90 hover:bg-[#273fb7] border border-white/10 text-gray-300 hover:text-white transition-all duration-200 cursor-pointer shadow-md"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2.5}
-              >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
             </button>
           )}
 
           {/* আপনার আগের <div ref={categoryScrollRef} ...> এবং Right Arrow কোড এখানে অপরিবর্তিত থাকবে */}
-
-
 
           <div
             ref={categoryScrollRef}
@@ -1149,21 +1110,12 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
               aria-label="Scroll categories right"
               className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-neutral-900/90 hover:bg-[#273fb7] border border-white/10 text-gray-300 hover:text-white transition-all duration-200 cursor-pointer shadow-md"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2.5}
-              >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
             </button>
           )}
         </div>
-
-
 
         {/* Right (N): Premium Custom Dropdown */}
         {currentCategorySubcategories.length > 0 && (
@@ -1193,16 +1145,12 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
                     d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
                   />
                 </svg>
-                <span className="truncate font-medium">
-                  {selectedSubcategory || "All Topics"}
-                </span>
+                <span className="truncate font-medium">{selectedSubcategory || "All Topics"}</span>
               </div>
 
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className={`w-4 h-4 text-gray-400 shrink-0 transition-transform duration-200 ${
-                  subDropdownOpen ? "rotate-180 text-white" : ""
-                }`}
+                className={`w-4 h-4 text-gray-400 shrink-0 transition-transform duration-200 ${subDropdownOpen ? "rotate-180 text-white" : ""}`}
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -1225,14 +1173,19 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
                     type="button"
                     onClick={() => handleSubcategoryChange("")}
                     className={`w-full flex items-center justify-between px-3 py-2 text-sm rounded-lg transition-colors text-left ${
-                      selectedSubcategory === ""
-                        ? "bg-[#273fb7] text-white font-semibold"
-                        : "text-gray-300 hover:bg-white/10 hover:text-white"
+                      selectedSubcategory === "" ? "bg-[#273fb7] text-white font-semibold" : "text-gray-300 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     <span>All Topics</span>
                     {selectedSubcategory === "" && (
-                      <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="w-4 h-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                      >
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
                     )}
@@ -1246,14 +1199,19 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
                         type="button"
                         onClick={() => handleSubcategoryChange(sub)}
                         className={`w-full flex items-center justify-between px-3 py-2 text-sm rounded-lg transition-colors text-left mt-0.5 ${
-                          isSelected
-                            ? "bg-[#273fb7] text-white font-semibold"
-                            : "text-gray-300 hover:bg-white/10 hover:text-white"
+                          isSelected ? "bg-[#273fb7] text-white font-semibold" : "text-gray-300 hover:bg-white/10 hover:text-white"
                         }`}
                       >
                         <span className="truncate">{sub}</span>
                         {isSelected && (
-                          <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={2.5}
+                          >
                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                           </svg>
                         )}
@@ -1267,7 +1225,7 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
         )}
       </motion.div>
 
-{/* --- ৩. গ্রিড কনটেন্ট --- */}
+      {/* --- ৩. গ্রিড কনটেন্ট --- */}
       <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
         {(() => {
           const isThreeColumns =
@@ -1277,21 +1235,19 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
             (displayedItems.length > 0 && displayedItems[0]?.type !== "video");
 
           return (
-<div
+            <div
               className={`grid max-w-[820px] mx-auto px-4 items-start ${
-                isThreeColumns
-                  ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6"
-                  : "grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6"
+                isThreeColumns ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6" : "grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6"
               }`}
             >
               {displayedItems.map((item, idx) => {
                 const isShorts = item?.type === "short" || item?.category === "Shorts";
 
                 // আসল CSS aspectRatio (মোবাইল ও ল্যাপটপ সব জায়গায় নিখুঁত অনুপাত রাখবে)
-// মোবাইলে ফুল-উইডথে মানানসই হাইট (4/5), এবং বড় স্ক্রিনে আসল 9/16 অনুপাত
+                // মোবাইলে ফুল-উইডথে মানানসই হাইট (4/5), এবং বড় স্ক্রিনে আসল 9/16 অনুপাত
                 let aspectClass = "aspect-video"; // ভিডিও (16:9)
                 if (isShorts) {
-                  aspectClass = "aspect-[4/5] sm:aspect-[9/16]";
+                  aspectClass = "aspect-[9/16]";
                 } else if (item.type === "image") {
                   aspectClass = "aspect-square"; // স্কয়ার ছবি (1:1)
                 } else if (item.type === "pdf") {
@@ -1309,7 +1265,7 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
                 };
 
                 return (
-<div
+                  <div
                     key={item.id || idx}
                     className={`relative w-full overflow-hidden rounded-xl cursor-pointer group bg-neutral-900 border border-neutral-800 transition-all duration-300 ${aspectClass}`}
                   >
@@ -1357,7 +1313,9 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
                           <img
                             src={item?.thumbnailURL}
                             alt={item?.title}
-                            className="absolute top-0 left-0 object-cover w-full h-full rounded-xl transition-transform duration-500 group-hover:scale-105"
+                            className={`absolute top-0 left-0 object-cover w-full h-full rounded-xl transition-transform duration-500 ${
+                              isShorts ? "scale-[1.04] group-hover:scale-110" : "group-hover:scale-105"
+                            }`}
                           />
                         )}
 
@@ -1374,9 +1332,7 @@ className="max-w-[820px] mx-auto px-4 mb-8 flex flex-col md:flex-row items-stret
                               </span>
                             )}
                           </div>
-                          <h3 className="text-xs sm:text-sm md:text-base font-semibold text-white drop-shadow-md line-clamp-2">
-                            {item?.title}
-                          </h3>
+                          <h3 className="text-xs sm:text-sm md:text-base font-semibold text-white drop-shadow-md line-clamp-2">{item?.title}</h3>
                           {item.topics && item.topics.length > 0 && (
                             <div className="flex flex-wrap gap-1 mt-0.5 sm:mt-1 opacity-80">
                               {item.topics.slice(0, 3).map((topic, tIdx) => (
